@@ -285,6 +285,16 @@
         }
         .fin-row.total { font-weight: 600; }
         .fin-row.total > span:first-child { color: var(--ink); }
+        .fin-det { display: block; }
+        .fin-det > summary {
+            display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem;
+            list-style: none; cursor: pointer;
+        }
+        .fin-det > summary::-webkit-details-marker { display: none; }
+        .fin-det > summary > span:first-child { color: var(--muted); display: inline-flex; align-items: center; gap: 0.3rem; }
+        .fin-det > summary:hover > span:first-child { color: var(--ink); }
+        .fin-det .chev { width: 14px; height: 14px; flex: none; align-self: center; transition: transform .15s; }
+        .fin-det[open] .chev { transform: rotate(90deg); }
         .fin-sub {
             padding: 0.25rem 0 0.5rem 0.75rem;
             border-left: 2px solid var(--line);
@@ -597,10 +607,6 @@
                 <div class="carousel">
                     <div class="track" id="track" tabindex="0" aria-label="Zdjęcia mieszkania, przewiń w bok">
                         <div class="slide"><figure><img src="images/kamienica.jpg" width="1400" height="1050" alt="Elewacja odrestaurowanej kamienicy przy Jagiełły 3" fetchpriority="high" decoding="async"><figcaption>Odrestaurowana kamienica</figcaption></figure></div>
-                        <div class="slide"><figure><img src="images/kuchnia.jpg" width="1024" height="768" alt="Kuchnia z oknem" loading="lazy" decoding="async"><figcaption>Duża kuchnia z oknem</figcaption></figure></div>
-                        <div class="slide"><figure><img src="images/lazienka_1.jpg" width="1024" height="768" alt="Łazienka, widok 1" loading="lazy" decoding="async"><figcaption>Łazienka, widok 1</figcaption></figure></div>
-                        <div class="slide"><figure><img src="images/lazienka_2.jpg" width="1024" height="768" alt="Łazienka, widok 2" loading="lazy" decoding="async"><figcaption>Łazienka, widok 2</figcaption></figure></div>
-                        <div class="slide"><figure><img src="images/przedpokoj.jpg" width="1024" height="768" alt="Przedpokój" loading="lazy" decoding="async"><figcaption>Przedpokój</figcaption></figure></div>
                         <div class="slide"><figure><img src="images/pokoj1_1.jpeg" width="1600" height="1200" alt="Pokój 1, widok 1" loading="lazy" decoding="async"><figcaption>Pokój 1</figcaption></figure></div>
                         <div class="slide"><figure><img src="images/pokoj1_2.jpeg" width="1600" height="1200" alt="Pokój 1, widok 2" loading="lazy" decoding="async"><figcaption>Pokój 1</figcaption></figure></div>
                         <div class="slide"><figure><img src="images/pokoj1_3.jpeg" width="1600" height="1200" alt="Pokój 1, widok 3" loading="lazy" decoding="async"><figcaption>Pokój 1</figcaption></figure></div>
@@ -614,6 +620,10 @@
                         <div class="slide"><figure><img src="images/pokoj5_2.jpg" width="1024" height="768" alt="Pokój 5, widok 2" loading="lazy" decoding="async"><figcaption>Pokój 5</figcaption></figure></div>
                         <div class="slide"><figure><img src="images/pokoj5_3.jpg" width="1024" height="768" alt="Pokój 5, widok 3" loading="lazy" decoding="async"><figcaption>Pokój 5</figcaption></figure></div>
                         <div class="slide"><figure><img src="images/pokoj5_4.jpg" width="1024" height="768" alt="Pokój 5, widok 4" loading="lazy" decoding="async"><figcaption>Pokój 5</figcaption></figure></div>
+                        <div class="slide"><figure><img src="images/przedpokoj.jpg" width="1024" height="768" alt="Przedpokój" loading="lazy" decoding="async"><figcaption>Przedpokój</figcaption></figure></div>
+                        <div class="slide"><figure><img src="images/kuchnia.jpg" width="1024" height="768" alt="Kuchnia z oknem" loading="lazy" decoding="async"><figcaption>Duża kuchnia z oknem</figcaption></figure></div>
+                        <div class="slide"><figure><img src="images/lazienka_1.jpg" width="1024" height="768" alt="Łazienka, widok 1" loading="lazy" decoding="async"><figcaption>Łazienka, widok 1</figcaption></figure></div>
+                        <div class="slide"><figure><img src="images/lazienka_2.jpg" width="1024" height="768" alt="Łazienka, widok 2" loading="lazy" decoding="async"><figcaption>Łazienka, widok 2</figcaption></figure></div>
                         <div class="slide"><figure><img src="images/rzut.jpg" class="plan" width="1024" height="768" alt="Rzut mieszkania z podziałem na sześć pokoi" loading="lazy" decoding="async"><figcaption>Rzut mieszkania</figcaption></figure></div>
                     </div>
                     <span class="counter" id="counter" aria-hidden="true">1 / 19</span>
@@ -626,12 +636,12 @@
                 </div>
                 <div class="chips" id="chips" role="group" aria-label="Przejdź do pomieszczenia">
                     <button class="chip" type="button" data-index="0">Kamienica</button>
-                    <button class="chip" type="button" data-index="1">Kuchnia</button>
-                    <button class="chip" type="button" data-index="2">Łazienka</button>
-                    <button class="chip" type="button" data-index="4">Przedpokój</button>
-                    <button class="chip" type="button" data-index="5">Pokój 1</button>
-                    <button class="chip" type="button" data-index="8">Pokój 3</button>
-                    <button class="chip" type="button" data-index="14">Pokój 5</button>
+                    <button class="chip" type="button" data-index="1">Pokój 1</button>
+                    <button class="chip" type="button" data-index="4">Pokój 3</button>
+                    <button class="chip" type="button" data-index="10">Pokój 5</button>
+                    <button class="chip" type="button" data-index="14">Przedpokój</button>
+                    <button class="chip" type="button" data-index="15">Kuchnia</button>
+                    <button class="chip" type="button" data-index="16">Łazienka</button>
                     <button class="chip" type="button" data-index="18">Rzut</button>
                 </div>
             </section>
@@ -697,20 +707,20 @@
                     <div class="sub-card">
                         <h3>Struktura finansowa</h3>
                         <div class="fin-row"><span>Cena ofertowa</span><span class="val" style="font-weight:600">689 000 PLN</span></div>
-                        <div class="fin-row" style="display:block">
-                            <div style="display:flex; justify-content:space-between; gap:0.75rem;">
-                                <span style="color:var(--muted)">Miesięczny przychód (6 pokoi)</span><span class="val">7 500 PLN</span>
-                            </div>
+                        <details class="fin-row fin-det">
+                            <summary>
+                                <span><svg class="chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>Miesięczny przychód (6 pokoi)</span><span class="val">7 500 PLN</span>
+                            </summary>
                             <div class="fin-sub">
                                 <div class="fin-row"><span>4 pokoje po</span><span class="val">1 250 PLN</span></div>
                                 <div class="fin-row"><span>1 pokój</span><span class="val">1 400 PLN</span></div>
                                 <div class="fin-row"><span>1 pokój</span><span class="val">1 100 PLN</span></div>
                             </div>
-                        </div>
-                        <div class="fin-row" style="display:block">
-                            <div style="display:flex; justify-content:space-between; gap:0.75rem;">
-                                <span style="color:var(--muted)">Miesięczne koszty łączne</span><span class="val">2 246 PLN</span>
-                            </div>
+                        </details>
+                        <details class="fin-row fin-det">
+                            <summary>
+                                <span><svg class="chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>Miesięczne koszty łączne</span><span class="val">2 246 PLN</span>
+                            </summary>
                             <div class="fin-sub">
                                 <div class="fin-row"><span>Czynsz (eksploatacja, konserwacja, zarządca, śmieci)</span><span class="val">490 PLN</span></div>
                                 <div class="fin-row"><span>Ogrzewanie</span><span class="val">896 PLN</span></div>
@@ -720,7 +730,7 @@
                                 <div class="fin-row"><span>Gaz <button type="button" class="why" data-modal="gaz" aria-label="Skąd ta kwota"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button></span><span class="val">170 PLN</span></div>
                                 <div class="fin-row"><span>Internet</span><span class="val">70 PLN</span></div>
                             </div>
-                        </div>
+                        </details>
                         <div class="fin-row total"><span>Miesięczny dochód przed podatkiem</span><span class="val">5 254 PLN</span></div>
                         <div class="fin-row total" style="border-bottom:0"><span>Roczny dochód przed podatkiem</span><span class="val">63 048 PLN</span></div>
                     </div>
